@@ -67,6 +67,7 @@ function programDayMarkup(day){
    items.map(item=>`<article class="exercise-tile"><h4>${esc(item.name)}</h4>${prescriptionMarkup(item.meta)}</article>`).join('')+
    `</section>`
  ).join('');
+ 
 }
 function showPlan(id){selected=id;let p=plan(id);$('#detail').innerHTML=`<div class="card"><div class="eyebrow">PROGRAM DETAILS</div><h2>Plan ${id}</h2><p class="muted">${esc(p.assessment?.overview||p.focus||'')}</p>${p.days_data.map((d,i)=>`<details class="day" ${i===0?'open':''}><summary>${esc(d[0])}</summary><div class="daybody"><p class="program-day-intro">Exercise list and prescriptions for this training day.</p>${programDayMarkup(d)}<button class="btn day-start" onclick="start(${id},${i})">Start this day</button></div></details>`).join('')}</div>`;$('#detail').scrollIntoView({behavior:'smooth'})}function isTimedExercise(name){const n=String(name||'').toLowerCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim();return /\b(dead\s*hangs?|hangs?|planks?|wall\s*sits?|static\s*holds?|hollow\s*holds?|l\s*sits?|isometric\s*holds?)\b/i.test(n)}
 function normalizeExerciseForSession(e){const original=e.originalName||e.name||'Exercise';e.originalName=original;e.performedName=e.performedName||e.name||original;e.trackingMode=e.trackingMode||(isTimedExercise(e.performedName)?'time':'weight_reps');e.setsLog=(Array.isArray(e.setsLog)?e.setsLog:[]).map(r=>({...r,seconds:r.seconds??'',weight:r.weight??'',reps:r.reps??'',rir:r.rir??'',type:r.type||'Working',done:!!r.done}));return e}
